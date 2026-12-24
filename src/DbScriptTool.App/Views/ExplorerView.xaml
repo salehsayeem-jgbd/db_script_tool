@@ -1,0 +1,112 @@
+﻿<UserControl x:Class="DbScriptTool.App.Views.ExplorerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="{StaticResource GridLength.StatusBar}" />
+    </Grid.RowDefinitions>
+
+    <Border Grid.Row="0" Style="{StaticResource Toolbar}">
+      <WrapPanel VerticalAlignment="Center">
+        <ui:Button Content="Back" Icon="{ui:SymbolIcon ArrowLeft24}" Command="{Binding BackCommand}"
+                   Margin="0,0,8,0" AutomationProperties.Name="Back to Search" />
+        <ui:TextBox Width="220" PlaceholderText="Filter objects" ClearButtonEnabled="True" Margin="0,0,8,0"
+                    Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}"
+                    AutomationProperties.Name="Filter objects" />
+        <ToggleButton Content="Tables" IsChecked="{Binding ShowTables}" Margin="0,0,4,0" AutomationProperties.Name="Show tables" />
+        <ToggleButton Content="Procedures" IsChecked="{Binding ShowProcedures}" Margin="0,0,4,0" AutomationProperties.Name="Show procedures" />
+        <ToggleButton Content="Functions" IsChecked="{Binding ShowFunctions}" Margin="0,0,4,0" AutomationProperties.Name="Show functions" />
+        <ToggleButton Content="Views" IsChecked="{Binding ShowViews}" Margin="0,0,12,0" AutomationProperties.Name="Show views" />
+        <ui:Button Content="Select All" Command="{Binding SelectAllCommand}" Margin="0,0,8,0" AutomationProperties.Name="Select All" />
+        <ui:Button Content="Clear" Command="{Binding ClearCommand}" Margin="0,0,8,0" AutomationProperties.Name="Clear selection" />
+        <ui:Button Content="Refresh" Icon="{ui:SymbolIcon ArrowClockwise24}" Command="{Binding LoadCommand}"
+                   Margin="0,0,8,0" AutomationProperties.Name="Refresh" />
+        <ui:Button Content="Download Selected" Icon="{ui:SymbolIcon ArrowDownload24}" Appearance="Primary"
+                   Command="{Binding DownloadSelectedCommand}" Margin="0,0,8,0" AutomationProperties.Name="Download Selected" />
+        <ui:Button Content="Download All" Command="{Binding DownloadAllCommand}" AutomationProperties.Name="Download All" />
+      </WrapPanel>
+    </Border>
+
+    <StackPanel Grid.Row="1" Margin="{StaticResource Padding.Window}"
+                Visibility="{Binding IsExporting, Converter={StaticResource BoolToVisibility}}">
+      <DockPanel>
+        <ui:Button DockPanel.Dock="Right" Content="Cancel" Command="{Binding CancelExportCommand}"
+                   AutomationProperties.Name="Cancel export" />
+        <TextBlock DockPanel.Dock="Right" Text="{Binding ExportProgressLabel}" Margin="8,0" VerticalAlignment="Center" />
+        <ProgressBar Maximum="{Binding ExportTotal}" Value="{Binding ExportCompleted}" Height="8"
+                     AutomationProperties.Name="Export progress" />
+      </DockPanel>
+    </StackPanel>
+
+    <Grid Grid.Row="2">
+      <DataGrid ItemsSource="{Binding Filtered}" AutoGenerateColumns="False" CanUserAddRows="False"
+                IsReadOnly="False" HeadersVisibility="Column" GridLinesVisibility="None"
+                RowHeight="{StaticResource Size.RowHeight}" SelectionMode="Single"
+                EnableRowVirtualization="True" VirtualizingPanel.IsVirtualizing="True"
+                VirtualizingPanel.VirtualizationMode="Recycling"
+                IsEnabled="{Binding IsExporting, Converter={StaticResource InverseBool}}"
+                AutomationProperties.Name="Objects">
+        <DataGrid.Columns>
+          <DataGridCheckBoxColumn Header="" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="40" />
+          <DataGridTextColumn Header="Type" Binding="{Binding Type}" IsReadOnly="True" Width="100" />
+          <DataGridTextColumn Header="Schema" Binding="{Binding Schema}" IsReadOnly="True" Width="120" />
+          <DataGridTextColumn Header="Name" Binding="{Binding Name}" IsReadOnly="True" Width="*" />
+          <DataGridTemplateColumn Header="" Width="80" IsReadOnly="True">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <ui:Button Content="View" Padding="8,0"
+                           Command="{Binding DataContext.ViewCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                           CommandParameter="{Binding}" AutomationProperties.Name="View script" />
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+        </DataGrid.Columns>
+      </DataGrid>
+
+      <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
+                  Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}">
+        <TextBlock Text="Loading objects..." Foreground="{DynamicResource Brush.Fg.Secondary}" HorizontalAlignment="Center" />
+        <ProgressBar IsIndeterminate="True" Width="240" Margin="0,8" />
+        <ui:Button Content="Cancel" Command="{Binding LoadCancelCommand}" HorizontalAlignment="Center"
+                   AutomationProperties.Name="Cancel loading" />
+      </StackPanel>
+      <TextBlock Text="This database has no user objects." HorizontalAlignment="Center" VerticalAlignment="Center"
+                 Foreground="{DynamicResource Brush.Fg.Secondary}"
+                 Visibility="{Binding IsEmptyDatabase, Converter={StaticResource BoolToVisibility}}" />
+      <TextBlock Text="No objects match the filter." HorizontalAlignment="Center" VerticalAlignment="Center"
+                 Foreground="{DynamicResource Brush.Fg.Secondary}"
+                 Visibility="{Binding NoFilterMatch, Converter={StaticResource BoolToVisibility}}" />
+    </Grid>
+
+    <Border Grid.Row="3" Style="{StaticResource Card}" Margin="{StaticResource Padding.Window}"
+            Visibility="{Binding HasExportResult, Converter={StaticResource BoolToVisibility}}">
+      <StackPanel>
+        <DockPanel>
+          <ui:Button DockPanel.Dock="Right" Content="Open folder" Command="{Binding OpenFolderCommand}"
+                     AutomationProperties.Name="Open folder" />
+          <TextBlock Text="{Binding ExportSummary}" VerticalAlignment="Center" TextWrapping="Wrap" />
+        </DockPanel>
+        <ItemsControl ItemsSource="{Binding ExportFailures}" Margin="0,8,0,0" MaxHeight="120"
+                      AutomationProperties.Name="Export failures">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <TextBlock Text="{Binding}" Foreground="{DynamicResource Brush.Critical}" TextWrapping="Wrap" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </Border>
+
+    <Border Grid.Row="4" Style="{StaticResource StatusBar}">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Right" Text="{Binding LoadNote}" Foreground="{DynamicResource Brush.Fg.Secondary}" />
+        <TextBlock Text="{Binding CountLabel}" VerticalAlignment="Center" />
+      </DockPanel>
+    </Border>
+  </Grid>
+</UserControl>

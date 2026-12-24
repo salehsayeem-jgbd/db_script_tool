@@ -1,0 +1,145 @@
+<ui:FluentWindow x:Class="DbScriptTool.App.Views.ScriptWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:views="clr-namespace:DbScriptTool.App.Views"
+                 Title="{Binding Title}"
+                 Icon="pack://application:,,,/Resources/app.ico"
+                 Width="980" Height="720" MinWidth="640" MinHeight="480"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="Mica"
+                 WindowCornerPreference="Round"
+                 WindowStartupLocation="CenterOwner">
+  <Window.InputBindings>
+    <KeyBinding Key="Escape" Command="{Binding CloseCommand}" />
+  </Window.InputBindings>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <ui:TitleBar Grid.Row="0" Title="{Binding Title}">
+      <ui:TitleBar.Icon>
+        <ui:ImageIcon Source="pack://application:,,,/Resources/logo.png" />
+      </ui:TitleBar.Icon>
+    </ui:TitleBar>
+
+    <Border Grid.Row="1" Style="{StaticResource Toolbar}">
+      <DockPanel LastChildFill="False">
+        <ui:Button DockPanel.Dock="Left" Content="Format SQL" Icon="{ui:SymbolIcon TextAlignLeft24}"
+                   Command="{Binding FormatCommand}" Margin="{StaticResource Margin.Gap}"
+                   AutomationProperties.Name="Format SQL" />
+        <ui:Button DockPanel.Dock="Left" Content="Copy" Icon="{ui:SymbolIcon Copy24}"
+                   Command="{Binding CopyCommand}" Margin="{StaticResource Margin.Gap}"
+                   Visibility="{Binding ShowModuleScript, Converter={StaticResource BoolToVisibility}}"
+                   AutomationProperties.Name="Copy script" />
+        <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" Text="{Binding CopyStatus}"
+                   Foreground="{DynamicResource Brush.Success}" AutomationProperties.Name="Copy status" />
+        <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" Margin="8,0,0,0" Text="{Binding FormatNote}"
+                   Foreground="{DynamicResource Brush.Fg.Secondary}" />
+        <ui:Button DockPanel.Dock="Right" Content="Close" Command="{Binding CloseCommand}"
+                   AutomationProperties.Name="Close" />
+      </DockPanel>
+    </Border>
+
+    <Grid Grid.Row="2" Margin="{StaticResource Padding.Window}">
+      <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
+                  Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}">
+        <TextBlock Text="Loading script..." Foreground="{DynamicResource Brush.Fg.Secondary}" />
+        <ProgressBar IsIndeterminate="True" Width="240" Margin="0,8,0,0" />
+      </StackPanel>
+
+      <ui:InfoBar Title="Definition unavailable" Severity="Warning" IsOpen="True" IsClosable="False" VerticalAlignment="Top"
+                  Message="The definition is encrypted or you do not have permission to view it."
+                  Visibility="{Binding IsUnavailable, Converter={StaticResource BoolToVisibility}}" />
+
+      <StackPanel VerticalAlignment="Top" Visibility="{Binding IsError, Converter={StaticResource BoolToVisibility}}">
+        <ui:InfoBar Title="Could not load the script" Severity="Error" IsOpen="True" IsClosable="False"
+                    Message="{Binding ErrorMessage}" />
+        <ui:Button Content="Retry" Command="{Binding LoadCommand}" Margin="0,8,0,0" AutomationProperties.Name="Retry" />
+      </StackPanel>
+
+      <views:SqlCodeView Text="{Binding ScriptText}" x:Name="ModuleCode"
+                         Visibility="{Binding ShowModuleScript, Converter={StaticResource BoolToVisibility}}"
+                         AutomationProperties.Name="Script" />
+
+      <TabControl Visibility="{Binding ShowTableScript, Converter={StaticResource BoolToVisibility}}">
+        <TabItem Header="DDL">
+          <DockPanel>
+            <ui:Button DockPanel.Dock="Top" Content="Copy DDL" Icon="{ui:SymbolIcon Copy24}" Margin="0,8,0,8"
+                       Command="{Binding CopyCommand}" CommandParameter="ddl" AutomationProperties.Name="Copy DDL" />
+            <views:SqlCodeView Text="{Binding DdlText}" AutomationProperties.Name="DDL" />
+          </DockPanel>
+        </TabItem>
+        <TabItem Header="CRUD">
+          <Grid Margin="0,8,0,0">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*" />
+              <RowDefinition Height="8" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="8" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <DockPanel Grid.Row="0" Grid.Column="0">
+              <ui:Button DockPanel.Dock="Top" Content="Copy SELECT" Margin="0,0,0,4" Command="{Binding CopyCommand}"
+                         CommandParameter="select" AutomationProperties.Name="Copy SELECT" />
+              <views:SqlCodeView Text="{Binding SelectText}" AutomationProperties.Name="SELECT" />
+            </DockPanel>
+            <DockPanel Grid.Row="0" Grid.Column="2">
+              <ui:Button DockPanel.Dock="Top" Content="Copy INSERT" Margin="0,0,0,4" Command="{Binding CopyCommand}"
+                         CommandParameter="insert" AutomationProperties.Name="Copy INSERT" />
+              <views:SqlCodeView Text="{Binding InsertText}" AutomationProperties.Name="INSERT" />
+            </DockPanel>
+            <DockPanel Grid.Row="2" Grid.Column="0">
+              <ui:Button DockPanel.Dock="Top" Content="Copy UPDATE" Margin="0,0,0,4" Command="{Binding CopyCommand}"
+                         CommandParameter="update" AutomationProperties.Name="Copy UPDATE" />
+              <views:SqlCodeView Text="{Binding UpdateText}" AutomationProperties.Name="UPDATE" />
+            </DockPanel>
+            <DockPanel Grid.Row="2" Grid.Column="2">
+              <ui:Button DockPanel.Dock="Top" Content="Copy DELETE" Margin="0,0,0,4" Command="{Binding CopyCommand}"
+                         CommandParameter="delete" AutomationProperties.Name="Copy DELETE" />
+              <views:SqlCodeView Text="{Binding DeleteText}" AutomationProperties.Name="DELETE" />
+            </DockPanel>
+          </Grid>
+        </TabItem>
+      </TabControl>
+    </Grid>
+
+    <GridSplitter Grid.Row="3" Height="4" HorizontalAlignment="Stretch" Background="{DynamicResource Brush.Border}"
+                  Visibility="{Binding ShowModuleScript, Converter={StaticResource BoolToVisibility}}" />
+
+    <Border Grid.Row="4" Style="{StaticResource Card}" Margin="{StaticResource Padding.Window}" MaxHeight="220"
+            Visibility="{Binding ShowModuleScript, Converter={StaticResource BoolToVisibility}}">
+      <DockPanel>
+        <DockPanel DockPanel.Dock="Top">
+          <ui:Button DockPanel.Dock="Right" Content="Re-Analyze" Command="{Binding ReAnalyzeCommand}"
+                     AutomationProperties.Name="Re-Analyze" />
+          <TextBlock Text="{Binding AnalysisSummary}" VerticalAlignment="Center" FontWeight="SemiBold" />
+        </DockPanel>
+        <ListBox ItemsSource="{Binding Issues}" SelectedItem="{Binding SelectedIssue}" Margin="0,8,0,0"
+                 Visibility="{Binding HasIssues, Converter={StaticResource BoolToVisibility}}"
+                 MouseDoubleClick="OnIssueDoubleClick" AutomationProperties.Name="Analysis issues">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <StackPanel>
+                <TextBlock FontWeight="SemiBold">
+                  <Run Text="{Binding Severity, Mode=OneWay}" /> -
+                  <Run Text="{Binding Title, Mode=OneWay}" />
+                  <Run Text="{Binding Line, Mode=OneWay, StringFormat='(line {0})'}" />
+                </TextBlock>
+                <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Foreground="{DynamicResource Brush.Fg.Secondary}" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+    </Border>
+  </Grid>
+</ui:FluentWindow>

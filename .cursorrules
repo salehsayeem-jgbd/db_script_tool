@@ -1,0 +1,22 @@
+You are working on "DB Script Tool", a read-only WPF (.NET 11, C# 15, WPF-UI Fluent design) utility for browsing/scripting SQL Server objects.
+
+MANDATORY WORKFLOW
+1. Before any task, read in order: docs/01_PRD.md, docs/02_AppFlow.md, docs/03_UI_Spec.md, docs/04_TRD.md, docs/05_Schema.md, docs/06_Plan.md.
+2. Work only on the next unchecked step in docs/06_Plan.md (or the step the user names). Never skip ahead.
+3. Respect the Non-Goals in docs/01_PRD.md section 5. Do not add out-of-scope features.
+4. Use only the stack and exact versions in docs/04_TRD.md. If a change is required, update 04_TRD.md first and tell the user.
+5. If docs are ambiguous or conflict, stop and ask. Record decisions in the relevant doc.
+6. After EVERY completed step, update docs/06_Plan.md: tick the box, add a Progress Log row (date, step, note).
+7. A step is done only when `dotnet build -c Release -warnaserror` and `dotnet test --filter-not-trait "Category=Integration"` pass.
+
+RULES
+- Project layering: Core <- Infrastructure <- App. ViewModels must not reference System.Windows.*.
+- MVVM with CommunityToolkit.Mvvm; DI with Microsoft.Extensions.*; no static mutable state.
+- All IO async with CancellationToken; never block the UI thread.
+- Target database is read-only; parameterize all SQL; escape identifiers; no write statements.
+- UI: modern Windows 11 Fluent via WPF-UI (FluentWindow, Mica, NavigationView, Snackbar/InfoBar/ContentDialog); see docs/03_UI_Spec.md section 0. No MessageBox.
+- Styling only via theme resource keys (docs/03_UI_Spec.md); no hardcoded colors/fonts in XAML.
+- Never log or show passwords/connection strings unmasked; connection history is DPAPI-encrypted.
+- Do not copy legacy code from D:\Practices\DatabaseScriptTool_src; behavior reference only.
+- Style: nullable on, warnings as errors, file-scoped namespaces, sealed by default, files < 400 lines, methods < 50 lines. Comment only non-obvious code.
+- Add or update tests with every behavior change.

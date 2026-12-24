@@ -1,0 +1,109 @@
+<ui:FluentWindow x:Class="DbScriptTool.App.Views.UtilitiesWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 Title="Dev Utilities"
+                 Icon="pack://application:,,,/Resources/app.ico"
+                 Width="760" Height="600" MinWidth="560" MinHeight="420"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="Mica"
+                 WindowCornerPreference="Round"
+                 WindowStartupLocation="CenterOwner">
+  <Window.InputBindings>
+    <KeyBinding Key="Escape" Command="{Binding CloseCommand}" />
+  </Window.InputBindings>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="{StaticResource GridLength.StatusBar}" />
+    </Grid.RowDefinitions>
+    <ui:TitleBar Grid.Row="0" Title="Dev Utilities">
+      <ui:TitleBar.Icon>
+        <ui:ImageIcon Source="pack://application:,,,/Resources/logo.png" />
+      </ui:TitleBar.Icon>
+    </ui:TitleBar>
+
+    <TabControl Grid.Row="1" Margin="{StaticResource Padding.Window}">
+      <TabItem Header="GUID">
+        <DockPanel Margin="0,12,0,0">
+          <WrapPanel DockPanel.Dock="Top">
+            <TextBlock Text="Count" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <ui:NumberBox Width="100" Minimum="1" Maximum="1000" Value="{Binding GuidCount}" Margin="0,0,12,0"
+                          AutomationProperties.Name="GUID count" />
+            <CheckBox Content="Uppercase" IsChecked="{Binding GuidUppercase}" Margin="0,0,12,0" AutomationProperties.Name="Uppercase" />
+            <CheckBox Content="Braces" IsChecked="{Binding GuidBraces}" Margin="0,0,12,0" AutomationProperties.Name="Braces" />
+            <ui:Button Content="Generate" Appearance="Primary" Command="{Binding GenerateGuidsCommand}" Margin="0,0,8,0"
+                       AutomationProperties.Name="Generate" />
+            <ui:Button Content="Copy All" Command="{Binding CopyCommand}" CommandParameter="guid" AutomationProperties.Name="Copy All" />
+          </WrapPanel>
+          <TextBox Margin="0,12,0,0" Text="{Binding GuidOutput, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True"
+                   VerticalScrollBarVisibility="Auto" FontFamily="{DynamicResource Font.Code}"
+                   AutomationProperties.Name="Generated GUIDs" />
+        </DockPanel>
+      </TabItem>
+
+      <TabItem Header="JSON">
+        <Grid Margin="0,12,0,0">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <WrapPanel Grid.Row="0" Margin="0,0,0,8">
+            <ui:Button Content="Format" Command="{Binding FormatJsonCommand}" Margin="0,0,8,0" AutomationProperties.Name="Format JSON" />
+            <ui:Button Content="Minify" Command="{Binding MinifyJsonCommand}" Margin="0,0,8,0" AutomationProperties.Name="Minify JSON" />
+            <ui:Button Content="Validate" Command="{Binding ValidateJsonCommand}" Margin="0,0,8,0" AutomationProperties.Name="Validate JSON" />
+            <ui:Button Content="Copy" Command="{Binding CopyCommand}" CommandParameter="json" AutomationProperties.Name="Copy JSON" />
+          </WrapPanel>
+          <TextBox Grid.Row="1" Text="{Binding JsonInput, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True"
+                   VerticalScrollBarVisibility="Auto" FontFamily="{DynamicResource Font.Code}"
+                   AutomationProperties.Name="JSON input" />
+          <TextBlock Grid.Row="2" Margin="0,8" Text="{Binding JsonMessage}" TextWrapping="Wrap">
+            <TextBlock.Style>
+              <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                <Setter Property="Foreground" Value="{DynamicResource Brush.Success}" />
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding JsonIsError}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource Brush.Critical}" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </TextBlock.Style>
+          </TextBlock>
+          <TextBox Grid.Row="3" Text="{Binding JsonOutput, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True"
+                   VerticalScrollBarVisibility="Auto" FontFamily="{DynamicResource Font.Code}"
+                   AutomationProperties.Name="JSON output" />
+        </Grid>
+      </TabItem>
+
+      <TabItem Header="SQL Format">
+        <Grid Margin="0,12,0,0">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+          <WrapPanel Grid.Row="0" Margin="0,0,0,8">
+            <ui:Button Content="Format" Command="{Binding FormatSqlCommand}" Margin="0,0,8,0" AutomationProperties.Name="Format SQL" />
+            <ui:Button Content="Copy" Command="{Binding CopyCommand}" CommandParameter="sql" AutomationProperties.Name="Copy SQL" />
+          </WrapPanel>
+          <TextBox Grid.Row="1" Text="{Binding SqlInput, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True"
+                   VerticalScrollBarVisibility="Auto" FontFamily="{DynamicResource Font.Code}"
+                   AutomationProperties.Name="SQL input" />
+          <TextBlock Grid.Row="2" Margin="0,8" Text="{Binding SqlMessage}" TextWrapping="Wrap"
+                     Foreground="{DynamicResource Brush.Fg.Secondary}" />
+          <TextBox Grid.Row="3" Text="{Binding SqlOutput, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True"
+                   VerticalScrollBarVisibility="Auto" FontFamily="{DynamicResource Font.Code}"
+                   AutomationProperties.Name="SQL output" />
+        </Grid>
+      </TabItem>
+    </TabControl>
+
+    <Border Grid.Row="2" Style="{StaticResource StatusBar}">
+      <TextBlock Text="{Binding CopyStatus}" VerticalAlignment="Center" AutomationProperties.Name="Copy status" />
+    </Border>
+  </Grid>
+</ui:FluentWindow>

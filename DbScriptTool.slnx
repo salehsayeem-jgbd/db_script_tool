@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DbScriptTool.Core/DbScriptTool.Core.csproj" />
+    <Project Path="src/DbScriptTool.Infrastructure/DbScriptTool.Infrastructure.csproj" />
+    <Project Path="src/DbScriptTool.App/DbScriptTool.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DbScriptTool.Core.Tests/DbScriptTool.Core.Tests.csproj" />
+    <Project Path="tests/DbScriptTool.Infrastructure.Tests/DbScriptTool.Infrastructure.Tests.csproj" />
+    <Project Path="tests/DbScriptTool.App.Tests/DbScriptTool.App.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,9 @@
+{
+  "sdk": {
+    "rollForward": "latestPatch",
+    "version": "11.0.101"
+  },
+  "test": {
+    "runner": "Microsoft.Testing.Platform"
+  }
+}

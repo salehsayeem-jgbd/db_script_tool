@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<SyntaxDefinition name="T-SQL Dark" extensions=".sql" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+  <Color name="Comment" foreground="#6A9955" />
+  <Color name="String" foreground="#CE9178" />
+  <Color name="Keyword" foreground="#569CD6" fontWeight="bold" />
+  <Color name="Function" foreground="#DCDCAA" />
+  <Color name="Number" foreground="#B5CEA8" />
+  <Color name="Variable" foreground="#9CDCFE" />
+  <RuleSet ignoreCase="true">
+    <Span color="Comment" begin="--" />
+    <Span color="Comment" multiline="true" begin="/\*" end="\*/" />
+    <Span color="String" multiline="true" begin="N?'" end="'">
+      <RuleSet>
+        <Span begin="''" end="" />
+      </RuleSet>
+    </Span>
+    <Span begin="\[" end="\]" />
+    <Keywords color="Keyword">
+      <Word>ADD</Word><Word>ALL</Word><Word>ALTER</Word><Word>AND</Word><Word>ANY</Word><Word>AS</Word><Word>ASC</Word>
+      <Word>BEGIN</Word><Word>BETWEEN</Word><Word>BREAK</Word><Word>BY</Word><Word>CASE</Word><Word>CATCH</Word>
+      <Word>CHECK</Word><Word>CLOSE</Word><Word>CLUSTERED</Word><Word>COLUMN</Word><Word>COMMIT</Word>
+      <Word>CONSTRAINT</Word><Word>CONTINUE</Word><Word>CREATE</Word><Word>CROSS</Word><Word>CURSOR</Word>
+      <Word>DEALLOCATE</Word><Word>DECLARE</Word><Word>DEFAULT</Word><Word>DELETE</Word><Word>DESC</Word>
+      <Word>DISTINCT</Word><Word>DROP</Word><Word>ELSE</Word><Word>END</Word><Word>EXEC</Word><Word>EXECUTE</Word>
+      <Word>EXISTS</Word><Word>FETCH</Word><Word>FOREIGN</Word><Word>FROM</Word><Word>FULL</Word>
+      <Word>FUNCTION</Word><Word>GO</Word><Word>GOTO</Word><Word>GROUP</Word><Word>HAVING</Word><Word>IDENTITY</Word>
+      <Word>IF</Word><Word>IN</Word><Word>INDEX</Word><Word>INNER</Word><Word>INSERT</Word><Word>INTO</Word>
+      <Word>IS</Word><Word>JOIN</Word><Word>KEY</Word><Word>LEFT</Word><Word>LIKE</Word><Word>NOCOUNT</Word>
+      <Word>NOLOCK</Word><Word>NONCLUSTERED</Word><Word>NOT</Word><Word>NULL</Word><Word>OFF</Word><Word>ON</Word>
+      <Word>OPEN</Word><Word>OPTION</Word><Word>OR</Word><Word>ORDER</Word><Word>OUTER</Word><Word>OUTPUT</Word>
+      <Word>OVER</Word><Word>PARTITION</Word><Word>PRIMARY</Word><Word>PROC</Word><Word>PROCEDURE</Word>
+      <Word>REFERENCES</Word><Word>RETURN</Word><Word>RETURNS</Word><Word>RIGHT</Word><Word>ROLLBACK</Word>
+      <Word>SCHEMA</Word><Word>SELECT</Word><Word>SET</Word><Word>TABLE</Word><Word>THEN</Word><Word>TOP</Word>
+      <Word>TRAN</Word><Word>TRANSACTION</Word><Word>TRIGGER</Word><Word>TRY</Word><Word>UNION</Word>
+      <Word>UNIQUE</Word><Word>UPDATE</Word><Word>USE</Word><Word>VALUES</Word><Word>VIEW</Word><Word>WHEN</Word>
+      <Word>WHERE</Word><Word>WHILE</Word><Word>WITH</Word>
+    </Keywords>
+    <Keywords color="Function">
+      <Word>AVG</Word><Word>CAST</Word><Word>COALESCE</Word><Word>CONVERT</Word><Word>COUNT</Word><Word>DATEADD</Word>
+      <Word>DATEDIFF</Word><Word>DATEPART</Word><Word>GETDATE</Word><Word>GETUTCDATE</Word><Word>ISNULL</Word>
+      <Word>LEN</Word><Word>LOWER</Word><Word>LTRIM</Word><Word>MAX</Word><Word>MIN</Word><Word>NEWID</Word>
+      <Word>NULLIF</Word><Word>REPLACE</Word><Word>ROW_NUMBER</Word><Word>RTRIM</Word><Word>SCOPE_IDENTITY</Word>
+      <Word>SUBSTRING</Word><Word>SUM</Word><Word>UPPER</Word><Word>OBJECT_ID</Word><Word>STRING_AGG</Word>
+    </Keywords>
+    <Rule color="Variable">@@?[\w_]+</Rule>
+    <Rule color="Number">\b\d+(\.\d+)?\b</Rule>
+  </RuleSet>
+</SyntaxDefinition>
