@@ -32,9 +32,13 @@ A simple Windows app that helps you **find things inside a SQL Server database a
 
 ## Getting the app
 
-1. Get the file **`DbScriptTool.App.exe`** from the person who shared this project. (It is about 200 MB, so it is not stored in this GitHub repository. To build it yourself, see "For developers" below.)
-2. Put it in any folder, for example `Documents\DbScriptTool`.
-3. Double-click it to start.
+**[⬇ Download the latest version (DbScriptTool-win-x64.zip)](https://github.com/salehsayeem-jgbd/db_script_tool/releases/latest/download/DbScriptTool-win-x64.zip)** — one click, about 80 MB.
+
+1. Click the download link above.
+2. Right-click the downloaded zip and choose **Extract All** (put it in any folder, for example `Documents\DbScriptTool`).
+3. Double-click **`DbScriptTool.App.exe`** to start.
+
+All versions are listed on the [Releases page](https://github.com/salehsayeem-jgbd/db_script_tool/releases).
 
 > **Windows warning?** The first time, Windows may show *"Windows protected your PC"*. Click **More info**, then **Run anyway**. This appears because the app is not digitally signed.
 
