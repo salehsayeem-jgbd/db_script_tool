@@ -6,3 +6,4 @@ obj/
 logs/
 TestResults/
 publish/
+dist/

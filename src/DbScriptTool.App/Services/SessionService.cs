@@ -44,7 +44,7 @@ public sealed class SessionService(
         var current = settings.Current;
         var options = new ConnectionOptions(current.CommandTimeoutSeconds, current.ConnectTimeoutSeconds, current.ReadOnlyIntent);
 
-        var test = await gateway.TestConnectionAsync(trimmed, options, cancellationToken).ConfigureAwait(false);
+        var test = await gateway.TestConnectionAsync(trimmed, options, cancellationToken).ConfigureAwait(true);
         if (!test.Success)
         {
             return new SessionResult(false, test.Message);
@@ -69,9 +69,9 @@ public sealed class SessionService(
 
     public async Task<SessionResult?> TryAutoConnectAsync(CancellationToken cancellationToken = default)
     {
-        var data = await store.LoadAsync(cancellationToken).ConfigureAwait(false);
+        var data = await store.LoadAsync(cancellationToken).ConfigureAwait(true);
         var last = data.Items.FirstOrDefault(p => p.Id == data.LastConnectionId);
-        return last is null ? null : await ConnectAsync(last.ConnectionString, cancellationToken).ConfigureAwait(false);
+        return last is null ? null : await ConnectAsync(last.ConnectionString, cancellationToken).ConfigureAwait(true);
     }
 
     public async Task LogoutAsync(CancellationToken cancellationToken = default)
